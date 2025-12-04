@@ -1,0 +1,7 @@
+/vendor/
+composer.lock
+.idea/
+.phpunit.result.cache
+.php-cs-fixer.cache
+docker-compose.yml
+Dockerfile
