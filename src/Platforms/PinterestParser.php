@@ -79,7 +79,7 @@ class PinterestParser extends AbstractPlatformParser
         $path = $parsed['path'] ?? '';
         
         // pin.it links can't be resolved without API
-        if (str_contains($parsed['host'] ?? '', 'pin.it')) {
+        if (strpos($parsed['host'] ?? '', 'pin.it') !== false) {
             return $normalized;
         }
 

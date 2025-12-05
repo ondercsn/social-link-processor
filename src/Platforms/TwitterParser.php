@@ -86,7 +86,7 @@ class TwitterParser extends AbstractPlatformParser
         $path = $parsed['path'] ?? '';
         
         // Convert t.co to full URL (we can't resolve it, so return as-is)
-        if (str_contains($parsed['host'] ?? '', 't.co')) {
+        if (strpos($parsed['host'] ?? '', 't.co') !== false) {
             return $normalized;
         }
 

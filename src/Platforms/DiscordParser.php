@@ -58,7 +58,7 @@ class DiscordParser extends AbstractPlatformParser
         $path = $parsed['path'] ?? '';
         
         // Convert discord.gg to discord.com/invite
-        if (str_contains($parsed['host'] ?? '', 'discord.gg')) {
+        if (strpos($parsed['host'] ?? '', 'discord.gg') !== false) {
             if (preg_match('#^/([a-zA-Z0-9]+)#', $path, $matches)) {
                 return 'https://discord.com/invite/' . $matches[1];
             }

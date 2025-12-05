@@ -88,7 +88,7 @@ class TikTokParser extends AbstractPlatformParser
         $path = $parsed['path'] ?? '';
         
         // Convert vm.tiktok.com to full URL (can't resolve without API)
-        if (str_contains($parsed['host'] ?? '', 'vm.tiktok.com')) {
+        if (strpos($parsed['host'] ?? '', 'vm.tiktok.com') !== false) {
             return $normalized;
         }
 

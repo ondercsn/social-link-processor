@@ -47,7 +47,7 @@ class YouTubeParser extends AbstractPlatformParser
         }
         
         // youtu.be links are always videos
-        if (preg_match('/^\/[a-zA-Z0-9_-]+$/', $path) && str_contains($url, 'youtu.be')) {
+        if (preg_match('/^\/[a-zA-Z0-9_-]+$/', $path) && strpos($url, 'youtu.be') !== false) {
             return false;
         }
         
@@ -132,7 +132,7 @@ class YouTubeParser extends AbstractPlatformParser
         parse_str($parsed['query'] ?? '', $query);
         
         // Convert youtu.be to full URL
-        if (str_contains($parsed['host'] ?? '', 'youtu.be')) {
+        if (strpos($parsed['host'] ?? '', 'youtu.be') !== false) {
             if (preg_match('#^/([a-zA-Z0-9_-]+)$#', $path, $matches)) {
                 return 'https://www.youtube.com/watch?v=' . $matches[1];
             }

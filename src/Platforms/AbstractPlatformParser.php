@@ -35,7 +35,7 @@ abstract class AbstractPlatformParser implements PlatformParserInterface
         $host = preg_replace('/^www\./', '', $host);
         
         foreach ($domains as $domain) {
-            if ($host === $domain || str_ends_with($host, '.' . $domain)) {
+            if ($host === $domain || substr($host, -strlen('.' . $domain)) === '.' . $domain) {
                 return true;
             }
         }

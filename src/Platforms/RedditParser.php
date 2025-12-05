@@ -83,7 +83,7 @@ class RedditParser extends AbstractPlatformParser
         $path = $parsed['path'] ?? '';
         
         // redd.it links can't be resolved without API
-        if (str_contains($parsed['host'] ?? '', 'redd.it')) {
+        if (strpos($parsed['host'] ?? '', 'redd.it') !== false) {
             return $normalized;
         }
 

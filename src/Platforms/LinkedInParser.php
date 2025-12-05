@@ -111,7 +111,7 @@ class LinkedInParser extends AbstractPlatformParser
         $path = $parsed['path'] ?? '';
         
         // lnkd.in links can't be resolved without API, return as-is
-        if (str_contains($parsed['host'] ?? '', 'lnkd.in')) {
+        if (strpos($parsed['host'] ?? '', 'lnkd.in') !== false) {
             return $normalized;
         }
 
